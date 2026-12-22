@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { api } from './api';
+import { api, API_BASE } from './api';
 import {
   ActivityIcon,
   AlertTriangleIcon,
@@ -105,7 +105,7 @@ function App() {
       setHealth(null);
       setApiError(
         err.message ||
-          'Unable to connect to NIGHTWATCH AI backend API on port 8000.'
+          `Unable to connect to NIGHTWATCH AI backend API${API_BASE ? ` (${API_BASE})` : ''}.`
       );
     } finally {
       setLoading(false);
@@ -276,8 +276,8 @@ function App() {
         <main className="content">
           {apiError && (
             <div className="error-banner">
-              <strong>Backend Connection Error:</strong> {apiError}. Ensure FastAPI is running on{' '}
-              <span className="mono">http://127.0.0.1:8000</span>.
+              <strong>Backend Connection Error:</strong> {apiError}. Ensure the FastAPI backend is reachable at{' '}
+              <span className="mono">{API_BASE || 'the configured Vite proxy target'}</span>.
             </div>
           )}
 

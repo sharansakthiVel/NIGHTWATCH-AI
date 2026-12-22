@@ -7,7 +7,7 @@
 Copy `backend/.env.example` to `backend/.env`:
 
 - `DATABASE_URL` — Defaults to local SQLite (`sqlite:///data/nightwatch.db`). Replace with a PostgreSQL connection string when swapping the repository adapter for production.
-- `CORS_ORIGINS` — Comma-separated allowed frontend origins (e.g., `https://nightwatch.example.com`).
+- `CORS_ORIGINS` — Comma-separated allowed frontend origins (e.g., `https://nightwatch-ai-1.onrender.com`).
 - `BRUTE_FORCE_THRESHOLD`, `BRUTE_FORCE_WINDOW_MINUTES`
 - `GEO_DISTANCE_THRESHOLD_KM`, `GEO_TIME_WINDOW_MINUTES`
 - `UNUSUAL_HOUR_START`, `UNUSUAL_HOUR_END`
@@ -18,7 +18,7 @@ Copy `backend/.env.example` to `backend/.env`:
 
 Copy `frontend/.env.example` to `frontend/.env`:
 
-- `VITE_API_URL` — Public backend base URL (leave empty during local Vite dev to use the `/api` proxy).
+- `VITE_API_BASE_URL` — Public backend base URL (`https://nightwatch-ai-d4sg.onrender.com` in production; leave empty during local Vite dev to use the proxy).
 
 ## Production Build Commands
 

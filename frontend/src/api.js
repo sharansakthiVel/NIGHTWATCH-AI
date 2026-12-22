@@ -1,4 +1,8 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const PROD_API_BASE_URL = 'https://nightwatch-ai-d4sg.onrender.com';
+
+const rawApiBase = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+
+export const API_BASE = rawApiBase || (import.meta.env.PROD ? PROD_API_BASE_URL : '');
 
 async function request(path, options = {}) {
   const url = `${API_BASE}${path}`;

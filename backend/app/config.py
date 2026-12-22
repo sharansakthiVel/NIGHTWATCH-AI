@@ -39,9 +39,13 @@ CORRELATION_WINDOW_HOURS = int(os.getenv("CORRELATION_WINDOW_HOURS", "24"))
 MAX_UPLOAD_SIZE_BYTES = int(os.getenv("MAX_UPLOAD_SIZE_BYTES", str(5 * 1024 * 1024)))  # 5 MB
 MAX_CSV_ROWS = int(os.getenv("MAX_CSV_ROWS", "25000"))
 
-# CORS origins for local React + Vite frontend
+# CORS origins for React + Vite frontend (production Render + local dev)
 _raw_origins = os.getenv(
     "CORS_ORIGINS",
-    "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173",
+    "https://nightwatch-ai-1.onrender.com,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173",
 )
-CORS_ORIGINS = [origin.strip() for origin in _raw_origins.split(",") if origin.strip()]
+CORS_ORIGINS = [
+    origin.strip().rstrip("/")
+    for origin in _raw_origins.split(",")
+    if origin.strip()
+]
